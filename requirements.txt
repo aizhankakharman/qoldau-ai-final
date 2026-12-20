@@ -1,0 +1,11 @@
+# local (macOS / Apple Silicon) environment: labeling tools, analysis, demo; GPU runs use requirements-gpu.txt
+accelerate==1.16.0
+huggingface-hub==2.8.0
+matplotlib==3.11.2
+numpy==2.5.5
+peft==0.22.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+tokenizers==0.23.3
+torch==2.16.0
+transformers==5.27.1

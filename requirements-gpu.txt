@@ -1,0 +1,6 @@
+# Kaggle T4 run (torch is Kaggle's preinstalled CUDA build; its exact version is logged in runs.csv)
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.51.0
+numpy

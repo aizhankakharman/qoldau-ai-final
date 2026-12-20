@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.idea/
+.vscode/
+# local-only raw data with reviewer metadata (shown at the defense, never pushed)
+data/raw/private/
+# model weights are published as a release / on the HF Hub, not in git
+outputs/
+*.safetensors
+*.bin
+*.pt
+.env
+# raw candidates and the labeling log stay local (may contain personal data before scrubbing);
+# the scrubbed, labeled splits in data/test and data/val are committed
+data/raw/pool.jsonl
+data/raw/manual.jsonl
+data/labels/
+data/synthetic/batches/failed/
+.omc/
+data/synthetic/generation.log
