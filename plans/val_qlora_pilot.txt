@@ -1,0 +1,16 @@
+# Main runs, part 2 (lane b).
+# 1. Base-model pilot re-run on the 4-class synthetic validation (decision log, 2026-12-19): both results are kept.
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits val_synthetic --latency-n 5 --name pilot4c
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen3.5-0.8B --seed 1 --splits val_synthetic --latency-n 5 --name pilot4c
+python scripts/run_experiment.py --setup fewshot --model LiquidAI/LFM2.5-1.2B-Instruct --seed 1 --splits val_synthetic --latency-n 5 --name pilot4c
+# 2. Few-shot on validation, 3 seeds (validation table)
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --latency-n 5
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --latency-n 5
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --latency-n 5
+# 3. QLoRA at both ranks, 3 seeds, adapters saved (only the rank chosen with LoRA goes to the test)
+python scripts/run_experiment.py --setup qlora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --latency-n 5 --save-adapter
+python scripts/run_experiment.py --setup qlora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --latency-n 5 --save-adapter
+python scripts/run_experiment.py --setup qlora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --latency-n 5 --save-adapter
+python scripts/run_experiment.py --setup qlora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --latency-n 5 --save-adapter
+python scripts/run_experiment.py --setup qlora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --latency-n 5 --save-adapter
+python scripts/run_experiment.py --setup qlora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --latency-n 5 --save-adapter

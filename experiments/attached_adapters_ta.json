@@ -1,0 +1,182 @@
+{
+ "lora_r32_Qwen2.5-1.5B-Instruct_s1": {
+  "source": "/kaggle/input/notebooks/bekdauletarynbek/dssc5113-complaints-runner/repo/outputs/lora_r32_Qwen2.5-1.5B-Instruct_s1",
+  "sha256": {
+   "README.md": "a7c07ae70f65b552b7cfd59ddc869c5efce1e2c4be32aee054dadd10ff03b0c7",
+   "adapter_config.json": "0fd19075dc681cca9d158e65f9c1d7d949c31556e29619b4e55bf134d820a149",
+   "adapter_model.safetensors": "b5505d4166ce139269db015b3c2acedb69b2babbcd191b1d4e16d9151189fd05",
+   "run_meta.json": "e1ede8802210ad3bf8043ebecec422d5353c7a609e8499cb3f6809f9a5f5b127"
+  },
+  "run_meta": {
+   "run": "lora_r32_Qwen2.5-1.5B-Instruct_s1",
+   "setup": "lora",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "seed": 1,
+   "rank": 32,
+   "alpha": 64,
+   "lr": 0.0002,
+   "steps": 300,
+   "batch": 8,
+   "git": "b7f7511-adb6d0df",
+   "timestamp_utc": "2026-12-19T21:12:07Z",
+   "command": "python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --latency-n 5 --save-adapter",
+   "max_len": 768,
+   "limit": 0,
+   "trainable_params": 36929536,
+   "train_time_s": 730.0,
+   "train_peak_mb": 10377.0,
+   "final_train_loss": 0.2821583512239158,
+   "n_truncated": 4
+  }
+ },
+ "lora_r32_Qwen2.5-1.5B-Instruct_s2": {
+  "source": "/kaggle/input/notebooks/bekdauletarynbek/dssc5113-complaints-runner/repo/outputs/lora_r32_Qwen2.5-1.5B-Instruct_s2",
+  "sha256": {
+   "README.md": "a7c07ae70f65b552b7cfd59ddc869c5efce1e2c4be32aee054dadd10ff03b0c7",
+   "adapter_config.json": "e23c7c832522d84aafd6d7a7e777d0d0fd4c7e73da9e1a0c41fb4c801c753c75",
+   "adapter_model.safetensors": "681c0a9077c023f4dd432a0f307bb2a9ff4853833c9c5123464dc1f82af16966",
+   "run_meta.json": "0916d59adea94de94f946cb500c05b97042aba807d1654c87d4f4adc33160c03"
+  },
+  "run_meta": {
+   "run": "lora_r32_Qwen2.5-1.5B-Instruct_s2",
+   "setup": "lora",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "seed": 2,
+   "rank": 32,
+   "alpha": 64,
+   "lr": 0.0002,
+   "steps": 300,
+   "batch": 8,
+   "git": "b7f7511-adb6d0df",
+   "timestamp_utc": "2026-12-19T21:27:16Z",
+   "command": "python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --latency-n 5 --save-adapter",
+   "max_len": 768,
+   "limit": 0,
+   "trainable_params": 36929536,
+   "train_time_s": 730.1,
+   "train_peak_mb": 10546.3,
+   "final_train_loss": 0.2944172929041088,
+   "n_truncated": 4
+  }
+ },
+ "lora_r32_Qwen2.5-1.5B-Instruct_s3": {
+  "source": "/kaggle/input/notebooks/bekdauletarynbek/dssc5113-complaints-runner/repo/outputs/lora_r32_Qwen2.5-1.5B-Instruct_s3",
+  "sha256": {
+   "README.md": "a7c07ae70f65b552b7cfd59ddc869c5efce1e2c4be32aee054dadd10ff03b0c7",
+   "adapter_config.json": "0fa5aa3b83331d24d6b11ec3a462ba8dbd0b65449992a695619075d9a7413520",
+   "adapter_model.safetensors": "36fa31ffa3fcaf25ccc11c46caafd50bdbdb1c93332e89336553a72cc3a167c4",
+   "run_meta.json": "e9fc76602f99fa97499bf1a420cae7abb2d7a32b03db6b56d0180932cc3eb2b6"
+  },
+  "run_meta": {
+   "run": "lora_r32_Qwen2.5-1.5B-Instruct_s3",
+   "setup": "lora",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "seed": 3,
+   "rank": 32,
+   "alpha": 64,
+   "lr": 0.0002,
+   "steps": 300,
+   "batch": 8,
+   "git": "b7f7511-adb6d0df",
+   "timestamp_utc": "2026-12-19T21:42:17Z",
+   "command": "python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --latency-n 5 --save-adapter",
+   "max_len": 768,
+   "limit": 0,
+   "trainable_params": 36929536,
+   "train_time_s": 733.1,
+   "train_peak_mb": 10546.3,
+   "final_train_loss": 0.2818081242032349,
+   "n_truncated": 4
+  }
+ },
+ "lora_r8_Qwen2.5-1.5B-Instruct_s1": {
+  "source": "/kaggle/input/notebooks/bekdauletarynbek/dssc5113-complaints-runner/repo/outputs/lora_r8_Qwen2.5-1.5B-Instruct_s1",
+  "sha256": {
+   "README.md": "a7c07ae70f65b552b7cfd59ddc869c5efce1e2c4be32aee054dadd10ff03b0c7",
+   "adapter_config.json": "58928c78b8fc6c991b2d88e45a9cbfca24d03a6bb37d383831cdc03711c8c6fc",
+   "adapter_model.safetensors": "706608f4e75498d386f85a806a43da7215bb137309a9941947b89fb5d90bba1e",
+   "run_meta.json": "f974b3cb4b0a8f2aeb279f9bfc31bc518828459adee314d7028d4e308201ba8d"
+  },
+  "run_meta": {
+   "run": "lora_r8_Qwen2.5-1.5B-Instruct_s1",
+   "setup": "lora",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "seed": 1,
+   "rank": 8,
+   "alpha": 16,
+   "lr": 0.0002,
+   "steps": 300,
+   "batch": 8,
+   "git": "b7f7511-adb6d0df",
+   "timestamp_utc": "2026-12-19T20:26:15Z",
+   "command": "python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --latency-n 5 --save-adapter",
+   "max_len": 768,
+   "limit": 0,
+   "trainable_params": 9232384,
+   "train_time_s": 731.1,
+   "train_peak_mb": 9993.7,
+   "final_train_loss": 0.33074234053492546,
+   "n_truncated": 4
+  }
+ },
+ "lora_r8_Qwen2.5-1.5B-Instruct_s2": {
+  "source": "/kaggle/input/notebooks/bekdauletarynbek/dssc5113-complaints-runner/repo/outputs/lora_r8_Qwen2.5-1.5B-Instruct_s2",
+  "sha256": {
+   "README.md": "a7c07ae70f65b552b7cfd59ddc869c5efce1e2c4be32aee054dadd10ff03b0c7",
+   "adapter_config.json": "330d8e0c776cb6bbea0d7e70eb2ed84d67f043d9951af4263110115200b2579e",
+   "adapter_model.safetensors": "316dd5616c04bd8bbc3238c6d77f7cac0319df8951c9bbcf7893ec63fb96c60e",
+   "run_meta.json": "b24b5dd207b64a5efcdc35183d9c3b35aa5014979f5e62def7a6b183375306cd"
+  },
+  "run_meta": {
+   "run": "lora_r8_Qwen2.5-1.5B-Instruct_s2",
+   "setup": "lora",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "seed": 2,
+   "rank": 8,
+   "alpha": 16,
+   "lr": 0.0002,
+   "steps": 300,
+   "batch": 8,
+   "git": "b7f7511-adb6d0df",
+   "timestamp_utc": "2026-12-19T20:42:04Z",
+   "command": "python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --latency-n 5 --save-adapter",
+   "max_len": 768,
+   "limit": 0,
+   "trainable_params": 9232384,
+   "train_time_s": 722.6,
+   "train_peak_mb": 10057.3,
+   "final_train_loss": 0.34536722004413606,
+   "n_truncated": 4
+  }
+ },
+ "lora_r8_Qwen2.5-1.5B-Instruct_s3": {
+  "source": "/kaggle/input/notebooks/bekdauletarynbek/dssc5113-complaints-runner/repo/outputs/lora_r8_Qwen2.5-1.5B-Instruct_s3",
+  "sha256": {
+   "README.md": "a7c07ae70f65b552b7cfd59ddc869c5efce1e2c4be32aee054dadd10ff03b0c7",
+   "adapter_config.json": "12d455a08fafd2020e324586924693bdfc7655c66e2f707eea80e4484bd3b062",
+   "adapter_model.safetensors": "b600fcc61e6569737a814d084b882a7137ddbc1e9e984663810c11876fd3ca87",
+   "run_meta.json": "78bb7d67b80f1eca3087896db6dfeb962e6942f58f491daf0e1e61420197af8c"
+  },
+  "run_meta": {
+   "run": "lora_r8_Qwen2.5-1.5B-Instruct_s3",
+   "setup": "lora",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "seed": 3,
+   "rank": 8,
+   "alpha": 16,
+   "lr": 0.0002,
+   "steps": 300,
+   "batch": 8,
+   "git": "b7f7511-adb6d0df",
+   "timestamp_utc": "2026-12-19T20:57:05Z",
+   "command": "python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --latency-n 5 --save-adapter",
+   "max_len": 768,
+   "limit": 0,
+   "trainable_params": 9232384,
+   "train_time_s": 723.8,
+   "train_peak_mb": 10057.3,
+   "final_train_loss": 0.3275437466800213,
+   "n_truncated": 4
+  }
+ }
+}

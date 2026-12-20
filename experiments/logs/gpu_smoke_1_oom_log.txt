@@ -1,0 +1,321 @@
+
+$ python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits val_synthetic --limit 16 --latency-n 3 --name smoke
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:59,  1.87it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 251.64it/s]Loading weights:  55%|█████▌    | 187/338 [00:00<00:00, 256.42it/s]Loading weights:  69%|██████▉   | 234/338 [00:01<00:00, 258.15it/s]Loading weights:  81%|████████  | 273/338 [00:01<00:00, 267.65it/s]Loading weights:  91%|█████████▏| 309/338 [00:01<00:00, 275.67it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 241.19it/s]
+{"split": "val_synthetic", "product": 0.5625, "problem_type": 0.75, "customer_request": 0.5, "language": 0.5625, "mean_em": 0.5938, "valid_json": 1.0, "reply_lang_ok": 0.9375}
+[exit 0]
+
+$ python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke --save-adapter
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:26,  2.29it/s]Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 272.52it/s]Loading weights:  52%|█████▏    | 176/338 [00:00<00:00, 273.07it/s]Loading weights:  66%|██████▋   | 224/338 [00:00<00:00, 272.41it/s]Loading weights:  78%|███████▊  | 264/338 [00:01<00:00, 274.66it/s]Loading weights:  89%|████████▉ | 300/338 [00:01<00:00, 276.90it/s]Loading weights:  99%|█████████▊| 333/338 [00:01<00:00, 277.88it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 252.39it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 21.18it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 21.11it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 32.44it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 32.32it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  52%|█████▏    | 11/21 [00:00<00:00, 106.54it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 146.57it/s]
+Traceback (most recent call last):
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 282, in main
+    losses = train(model, tok, train_rows, args, device)
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 159, in train
+    scaler.scale(loss / args.grad_accum).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.29 GiB. GPU 0 has a total capacity of 14.56 GiB of which 208.81 MiB is free. Including non-PyTorch memory, this process has 14.36 GiB memory in use. Of the allocated memory 13.79 GiB is allocated by PyTorch, and 452.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Traceback (most recent call last):
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 331, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 282, in main
+    losses = train(model, tok, train_rows, args, device)
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 159, in train
+    scaler.scale(loss / args.grad_accum).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.29 GiB. GPU 0 has a total capacity of 14.56 GiB of which 208.81 MiB is free. Including non-PyTorch memory, this process has 14.36 GiB memory in use. Of the allocated memory 13.79 GiB is allocated by PyTorch, and 452.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[exit 1]
+
+$ python scripts/run_experiment.py --setup qlora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:15,  2.48it/s]Loading weights:   1%|          | 3/338 [00:00<00:49,  6.79it/s]Loading weights:   5%|▌         | 17/338 [00:00<00:07, 40.70it/s]Loading weights:  12%|█▏        | 41/338 [00:00<00:03, 91.81it/s]Loading weights:  19%|█▉        | 65/338 [00:00<00:02, 127.88it/s]Loading weights:  26%|██▋       | 89/338 [00:00<00:01, 153.35it/s]Loading weights:  33%|███▎      | 112/338 [00:01<00:01, 168.43it/s]Loading weights:  40%|███▉      | 135/338 [00:01<00:01, 181.56it/s]Loading weights:  47%|████▋     | 159/338 [00:01<00:00, 190.81it/s]Loading weights:  54%|█████▍    | 183/338 [00:01<00:00, 197.88it/s]Loading weights:  61%|██████    | 207/338 [00:01<00:00, 202.28it/s]Loading weights:  68%|██████▊   | 231/338 [00:01<00:00, 205.37it/s]Loading weights:  75%|███████▌  | 255/338 [00:01<00:00, 206.59it/s]Loading weights:  83%|████████▎ | 279/338 [00:01<00:00, 207.92it/s]Loading weights:  90%|████████▉ | 303/338 [00:01<00:00, 209.11it/s]Loading weights:  97%|█████████▋| 327/338 [00:02<00:00, 209.34it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 158.47it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1123.36it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1191.10it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1423.15it/s]
+Traceback (most recent call last):
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 282, in main
+    losses = train(model, tok, train_rows, args, device)
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 157, in train
+    loss = F.cross_entropy(logits[:, :-1].float().reshape(-1, logits.size(-1)),
+                           ~~~~~~~~~~~~~~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.29 GiB. GPU 0 has a total capacity of 14.56 GiB of which 478.81 MiB is free. Including non-PyTorch memory, this process has 14.09 GiB memory in use. Of the allocated memory 13.83 GiB is allocated by PyTorch, and 133.91 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Traceback (most recent call last):
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 331, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 282, in main
+    losses = train(model, tok, train_rows, args, device)
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 157, in train
+    loss = F.cross_entropy(logits[:, :-1].float().reshape(-1, logits.size(-1)),
+                           ~~~~~~~~~~~~~~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.29 GiB. GPU 0 has a total capacity of 14.56 GiB of which 478.81 MiB is free. Including non-PyTorch memory, this process has 14.09 GiB memory in use. Of the allocated memory 13.83 GiB is allocated by PyTorch, and 133.91 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[exit 1]
+
+$ python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen3.5-0.8B --seed 1 --splits val_synthetic --limit 16 --latency-n 3 --name smoke
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<03:09,  1.68it/s]Loading weights:  90%|█████████ | 289/320 [00:00<00:00, 559.13it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 428.56it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"split": "val_synthetic", "product": 0.3125, "problem_type": 0.75, "customer_request": 0.625, "language": 0.375, "mean_em": 0.5156, "valid_json": 1.0, "reply_lang_ok": 0.8125}
+[exit 0]
+
+$ python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen3.5-0.8B --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<02:30,  2.12it/s]Loading weights:  82%|████████▏ | 263/320 [00:00<00:00, 604.43it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 485.25it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  52%|█████▏    | 11/21 [00:00<00:00, 105.80it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 135.03it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:   3%|▎         | 10/335 [00:00<00:03, 99.23it/s]Fetching 335 files:   8%|▊         | 26/335 [00:00<00:02, 130.71it/s]Fetching 335 files:  12%|█▏        | 41/335 [00:00<00:02, 138.61it/s]Fetching 335 files:  17%|█▋        | 57/335 [00:00<00:01, 144.02it/s]Fetching 335 files:  21%|██▏       | 72/335 [00:00<00:01, 144.88it/s]Fetching 335 files:  26%|██▌       | 87/335 [00:00<00:01, 139.25it/s]Fetching 335 files:  31%|███       | 103/335 [00:00<00:01, 141.47it/s]Fetching 335 files:  36%|███▌      | 119/335 [00:00<00:01, 145.19it/s]Fetching 335 files:  40%|████      | 134/335 [00:00<00:01, 145.20it/s]Fetching 335 files:  44%|████▍     | 149/335 [00:01<00:01, 143.12it/s]Fetching 335 files:  49%|████▉     | 165/335 [00:01<00:01, 146.31it/s]Fetching 335 files:  54%|█████▍    | 181/335 [00:01<00:01, 147.45it/s]Fetching 335 files:  59%|█████▉    | 197/335 [00:01<00:00, 149.98it/s]Fetching 335 files:  64%|██████▎   | 213/335 [00:01<00:00, 144.83it/s]Fetching 335 files:  68%|██████▊   | 228/335 [00:01<00:00, 145.61it/s]Fetching 335 files:  73%|███████▎  | 243/335 [00:01<00:00, 143.11it/s]Fetching 335 files:  77%|███████▋  | 258/335 [00:01<00:00, 144.79it/s]Fetching 335 files:  81%|████████▏ | 273/335 [00:01<00:00, 145.39it/s]Fetching 335 files:  86%|████████▋ | 289/335 [00:02<00:00, 148.78it/s]Fetching 335 files:  91%|█████████ | 305/335 [00:02<00:00, 148.90it/s]Fetching 335 files:  96%|█████████▌| 320/335 [00:02<00:00, 145.75it/s]Fetching 335 files: 100%|██████████| 335/335 [00:11<00:00,  5.47it/s] Fetching 335 files: 100%|██████████| 335/335 [00:11<00:00, 29.65it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1353.60it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files:  21%|██        | 9/43 [00:00<00:00, 87.04it/s]Fetching 43 files:  53%|█████▎    | 23/43 [00:00<00:00, 112.16it/s]Fetching 43 files:  91%|█████████ | 39/43 [00:00<00:00, 129.35it/s]Fetching 43 files: 100%|██████████| 43/43 [00:06<00:00,  6.49it/s] 
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1391.45it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1572.11it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1466.42it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  46%|████▌     | 154/335 [00:00<00:00, 1539.91it/s]Fetching 335 files: 100%|█████████▉| 334/335 [00:00<00:00, 1692.63it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1665.05it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1326.73it/s]
+/kaggle/working/repo/scripts/run_experiment.py:165: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step    0/10 loss 1.5698 lr 2.00e-04
+Traceback (most recent call last):
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 282, in main
+    losses = train(model, tok, train_rows, args, device)
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 159, in train
+    scaler.scale(loss / args.grad_accum).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.95 GiB. GPU 0 has a total capacity of 14.56 GiB of which 70.81 MiB is free. Including non-PyTorch memory, this process has 14.49 GiB memory in use. Of the allocated memory 11.01 GiB is allocated by PyTorch, and 3.00 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Traceback (most recent call last):
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 331, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 282, in main
+    losses = train(model, tok, train_rows, args, device)
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 159, in train
+    scaler.scale(loss / args.grad_accum).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.95 GiB. GPU 0 has a total capacity of 14.56 GiB of which 70.81 MiB is free. Including non-PyTorch memory, this process has 14.49 GiB memory in use. Of the allocated memory 11.01 GiB is allocated by PyTorch, and 3.00 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[exit 1]
+
+$ python scripts/run_experiment.py --setup qlora --rank 8 --model Qwen/Qwen3.5-0.8B --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<02:31,  2.10it/s]Loading weights:   2%|▎         | 8/320 [00:00<00:17, 17.69it/s]Loading weights:  14%|█▍        | 45/320 [00:00<00:02, 104.16it/s]Loading weights:  29%|██▉       | 92/320 [00:00<00:01, 198.37it/s]Loading weights:  42%|████▏     | 134/320 [00:00<00:00, 256.14it/s]Loading weights:  57%|█████▋    | 182/320 [00:00<00:00, 315.32it/s]Loading weights:  69%|██████▉   | 221/320 [00:01<00:00, 332.46it/s]Loading weights:  81%|████████  | 259/320 [00:01<00:00, 336.47it/s]Loading weights:  96%|█████████▌| 306/320 [00:01<00:00, 372.52it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 239.58it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1391.43it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  49%|████▊     | 163/335 [00:00<00:00, 1597.39it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1680.05it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1430.46it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  41%|████▏     | 139/335 [00:00<00:00, 1382.15it/s]Fetching 335 files:  95%|█████████▍| 318/335 [00:00<00:00, 1620.81it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1596.62it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1418.73it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1551.60it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1378.11it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1562.21it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1359.33it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  46%|████▌     | 154/335 [00:00<00:00, 1525.51it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1674.84it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1246.13it/s]
+Traceback (most recent call last):
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 282, in main
+    losses = train(model, tok, train_rows, args, device)
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 159, in train
+    scaler.scale(loss / args.grad_accum).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.91 GiB. GPU 0 has a total capacity of 14.56 GiB of which 304.81 MiB is free. Including non-PyTorch memory, this process has 14.26 GiB memory in use. Of the allocated memory 13.40 GiB is allocated by PyTorch, and 475.58 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Traceback (most recent call last):
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 331, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 282, in main
+    losses = train(model, tok, train_rows, args, device)
+  File "/kaggle/working/repo/scripts/run_experiment.py", line 159, in train
+    scaler.scale(loss / args.grad_accum).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.91 GiB. GPU 0 has a total capacity of 14.56 GiB of which 304.81 MiB is free. Including non-PyTorch memory, this process has 14.26 GiB memory in use. Of the allocated memory 13.40 GiB is allocated by PyTorch, and 475.58 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[exit 1]
+
+$ python scripts/run_experiment.py --setup fewshot --model LiquidAI/LFM2.5-1.2B-Instruct --seed 1 --splits val_synthetic --limit 16 --latency-n 3 --name smoke
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:52,  2.83it/s]Loading weights:  39%|███▉      | 58/148 [00:00<00:00, 161.41it/s]Loading weights:  60%|██████    | 89/148 [00:00<00:00, 150.48it/s]Loading weights:  76%|███████▌  | 112/148 [00:00<00:00, 148.77it/s]Loading weights:  89%|████████▉ | 132/148 [00:00<00:00, 148.86it/s]Loading weights: 100%|██████████| 148/148 [00:01<00:00, 144.50it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"split": "val_synthetic", "product": 0.3125, "problem_type": 0.5625, "customer_request": 0.5, "language": 0.75, "mean_em": 0.5312, "valid_json": 1.0, "reply_lang_ok": 0.9375}
+[exit 0]
+
+$ python scripts/run_experiment.py --setup lora --rank 8 --model LiquidAI/LFM2.5-1.2B-Instruct --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:58,  2.50it/s]Loading weights:  39%|███▉      | 58/148 [00:00<00:00, 143.45it/s]Loading weights:  58%|█████▊    | 86/148 [00:00<00:00, 141.75it/s]Loading weights:  73%|███████▎  | 108/148 [00:00<00:00, 142.10it/s]Loading weights:  86%|████████▌ | 127/148 [00:00<00:00, 146.60it/s]Loading weights: 100%|██████████| 148/148 [00:01<00:00, 135.44it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1341.69it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1543.86it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1284.66it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1474.54it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1470.80it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1364.76it/s]
+/kaggle/working/repo/scripts/run_experiment.py:165: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step    0/10 loss 3.3274 lr 2.00e-04
+step    9/10 loss 1.6996 lr 0.00e+00
+{"split": "val_synthetic", "product": 0.5, "problem_type": 0.875, "customer_request": 0.75, "language": 0.4375, "mean_em": 0.6406, "valid_json": 1.0, "reply_lang_ok": 1.0}
+[exit 0]
+
+$ python scripts/run_experiment.py --setup qlora --rank 8 --model LiquidAI/LFM2.5-1.2B-Instruct --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:33,  4.32it/s]Loading weights:   3%|▎         | 5/148 [00:00<00:08, 17.80it/s]Loading weights:   8%|▊         | 12/148 [00:00<00:03, 34.11it/s]Loading weights:  13%|█▎        | 19/148 [00:00<00:03, 41.91it/s]Loading weights:  22%|██▏       | 33/148 [00:00<00:01, 65.17it/s]Loading weights:  28%|██▊       | 41/148 [00:00<00:01, 65.98it/s]Loading weights:  32%|███▏      | 48/148 [00:00<00:01, 57.94it/s]Loading weights:  41%|████      | 61/148 [00:01<00:01, 76.03it/s]Loading weights:  47%|████▋     | 70/148 [00:01<00:01, 70.37it/s]Loading weights:  53%|█████▎    | 78/148 [00:01<00:00, 72.59it/s]Loading weights:  60%|██████    | 89/148 [00:01<00:00, 76.16it/s]Loading weights:  67%|██████▋   | 99/148 [00:01<00:00, 81.50it/s]Loading weights:  73%|███████▎  | 108/148 [00:01<00:00, 78.99it/s]Loading weights:  80%|███████▉  | 118/148 [00:01<00:00, 83.38it/s]Loading weights:  86%|████████▌ | 127/148 [00:01<00:00, 80.42it/s]Loading weights:  93%|█████████▎| 137/148 [00:02<00:00, 84.46it/s]Loading weights:  99%|█████████▊| 146/148 [00:02<00:00, 80.52it/s]Loading weights: 100%|██████████| 148/148 [00:02<00:00, 68.79it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1329.25it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1520.48it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1386.83it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1460.36it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1389.39it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1281.65it/s]
+/kaggle/working/repo/scripts/run_experiment.py:165: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step    0/10 loss 3.2859 lr 2.00e-04
+step    9/10 loss 1.7394 lr 0.00e+00
+{"split": "val_synthetic", "product": 0.5625, "problem_type": 0.75, "customer_request": 0.625, "language": 0.5, "mean_em": 0.6094, "valid_json": 1.0, "reply_lang_ok": 1.0}
+[exit 0]

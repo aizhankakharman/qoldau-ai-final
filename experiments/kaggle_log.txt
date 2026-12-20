@@ -1,0 +1,155 @@
+
+$ python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --latency-n 5 --save-adapter
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:56,  1.43it/s]Loading weights:  51%|█████     | 171/338 [00:00<00:00, 286.71it/s]Loading weights:  79%|███████▉  | 267/338 [00:01<00:00, 271.73it/s]Loading weights:  98%|█████████▊| 331/338 [00:01<00:00, 274.81it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 239.88it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00,  7.94it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  3.95it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  4.13it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  8.05it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  5.11it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  5.25it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   5%|▍         | 1/21 [00:00<00:04,  4.36it/s]Fetching 21 files:  48%|████▊     | 10/21 [00:00<00:00, 24.52it/s]Fetching 21 files:  86%|████████▌ | 18/21 [00:00<00:00, 29.04it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 27.36it/s]
+step    0/300 loss 1.7610 lr 2.67e-05
+step   25/300 loss 0.7555 lr 1.92e-04
+step   50/300 loss 0.6188 lr 1.75e-04
+step   75/300 loss 0.5025 lr 1.57e-04
+step  100/300 loss 0.5253 lr 1.40e-04
+step  125/300 loss 0.9056 lr 1.22e-04
+step  150/300 loss 0.4162 lr 1.05e-04
+step  175/300 loss 0.3627 lr 8.70e-05
+step  200/300 loss 0.3082 lr 6.95e-05
+step  225/300 loss 0.3268 lr 5.19e-05
+step  250/300 loss 0.4424 lr 3.44e-05
+step  275/300 loss 0.5229 lr 1.68e-05
+step  299/300 loss 0.3139 lr 0.00e+00
+{"split": "val_real", "product": 0.6226, "problem_type": 0.5849, "customer_request": 0.8868, "language": 0.8113, "mean_em": 0.7264, "valid_json": 1.0, "reply_lang_ok": 1.0}
+{"split": "val_synthetic", "product": 0.858, "problem_type": 0.9349, "customer_request": 0.9112, "language": 0.9527, "mean_em": 0.9142, "valid_json": 1.0, "reply_lang_ok": 1.0}
+[exit 0]
+
+$ python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --latency-n 5 --save-adapter
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:08,  1.79it/s]Loading weights:  37%|███▋      | 124/338 [00:00<00:00, 244.66it/s]Loading weights:  56%|█████▌    | 188/338 [00:00<00:00, 268.36it/s]Loading weights:  70%|███████   | 237/338 [00:01<00:00, 268.08it/s]Loading weights:  82%|████████▏ | 278/338 [00:01<00:00, 275.54it/s]Loading weights:  93%|█████████▎| 315/338 [00:01<00:00, 262.40it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 239.02it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1088.42it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1311.90it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1393.10it/s]
+step    0/300 loss 1.6173 lr 2.67e-05
+step   25/300 loss 0.6171 lr 1.92e-04
+step   50/300 loss 0.6567 lr 1.75e-04
+step   75/300 loss 0.5452 lr 1.57e-04
+step  100/300 loss 0.4990 lr 1.40e-04
+step  125/300 loss 0.4011 lr 1.22e-04
+step  150/300 loss 0.4708 lr 1.05e-04
+step  175/300 loss 0.2775 lr 8.70e-05
+step  200/300 loss 0.3963 lr 6.95e-05
+step  225/300 loss 0.3336 lr 5.19e-05
+step  250/300 loss 0.2866 lr 3.44e-05
+step  275/300 loss 0.3339 lr 1.68e-05
+step  299/300 loss 0.2303 lr 0.00e+00
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"split": "val_real", "product": 0.5283, "problem_type": 0.6604, "customer_request": 0.9057, "language": 0.8491, "mean_em": 0.7358, "valid_json": 1.0, "reply_lang_ok": 1.0}
+{"split": "val_synthetic", "product": 0.8698, "problem_type": 0.9467, "customer_request": 0.9053, "language": 0.9349, "mean_em": 0.9142, "valid_json": 1.0, "reply_lang_ok": 1.0}
+[exit 0]
+
+$ python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --latency-n 5 --save-adapter
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:52,  1.95it/s]Loading weights:  37%|███▋      | 125/338 [00:00<00:00, 259.62it/s]Loading weights:  55%|█████▌    | 186/338 [00:00<00:00, 269.07it/s]Loading weights:  69%|██████▊   | 232/338 [00:01<00:00, 261.22it/s]Loading weights:  80%|███████▉  | 270/338 [00:01<00:00, 269.08it/s]Loading weights:  90%|█████████ | 305/338 [00:01<00:00, 272.33it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 246.43it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1207.09it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1320.42it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1448.79it/s]
+step    0/300 loss 1.7391 lr 2.67e-05
+step   25/300 loss 0.8198 lr 1.92e-04
+step   50/300 loss 0.8037 lr 1.75e-04
+step   75/300 loss 0.5120 lr 1.57e-04
+step  100/300 loss 0.4518 lr 1.40e-04
+step  125/300 loss 0.4200 lr 1.22e-04
+step  150/300 loss 0.3895 lr 1.05e-04
+step  175/300 loss 0.2901 lr 8.70e-05
+step  200/300 loss 0.3219 lr 6.95e-05
+step  225/300 loss 0.3665 lr 5.19e-05
+step  250/300 loss 0.4096 lr 3.44e-05
+step  275/300 loss 0.2932 lr 1.68e-05
+step  299/300 loss 0.3244 lr 0.00e+00
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"split": "val_real", "product": 0.566, "problem_type": 0.6226, "customer_request": 0.9057, "language": 0.8113, "mean_em": 0.7264, "valid_json": 1.0, "reply_lang_ok": 1.0}
+{"split": "val_synthetic", "product": 0.858, "problem_type": 0.9408, "customer_request": 0.9172, "language": 0.9349, "mean_em": 0.9127, "valid_json": 1.0, "reply_lang_ok": 1.0}
+[exit 0]
+
+$ python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --latency-n 5 --save-adapter
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:54,  1.93it/s]Loading weights:  37%|███▋      | 124/338 [00:00<00:00, 263.36it/s]Loading weights:  57%|█████▋    | 192/338 [00:00<00:00, 285.47it/s]Loading weights:  72%|███████▏  | 244/338 [00:01<00:00, 266.33it/s]Loading weights:  84%|████████▍ | 285/338 [00:01<00:00, 279.40it/s]Loading weights:  96%|█████████▌| 323/338 [00:01<00:00, 282.11it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 249.42it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1222.83it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1169.14it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1379.55it/s]
+step    0/300 loss 1.7610 lr 2.67e-05
+step   25/300 loss 0.6457 lr 1.92e-04
+step   50/300 loss 0.5363 lr 1.75e-04
+step   75/300 loss 0.4298 lr 1.57e-04
+step  100/300 loss 0.5020 lr 1.40e-04
+step  125/300 loss 0.8693 lr 1.22e-04
+step  150/300 loss 0.3726 lr 1.05e-04
+step  175/300 loss 0.3071 lr 8.70e-05
+step  200/300 loss 0.2772 lr 6.95e-05
+step  225/300 loss 0.2810 lr 5.19e-05
+step  250/300 loss 0.3574 lr 3.44e-05
+step  275/300 loss 0.4393 lr 1.68e-05
+step  299/300 loss 0.2669 lr 0.00e+00
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"split": "val_real", "product": 0.5472, "problem_type": 0.6038, "customer_request": 0.9057, "language": 0.8491, "mean_em": 0.7264, "valid_json": 1.0, "reply_lang_ok": 1.0}
+{"split": "val_synthetic", "product": 0.8817, "problem_type": 0.9527, "customer_request": 0.929, "language": 0.9704, "mean_em": 0.9334, "valid_json": 1.0, "reply_lang_ok": 1.0}
+[exit 0]
+
+$ python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --latency-n 5 --save-adapter
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:19,  1.69it/s]Loading weights:  43%|████▎     | 147/338 [00:00<00:00, 274.05it/s]Loading weights:  64%|██████▍   | 218/338 [00:00<00:00, 294.23it/s]Loading weights:  80%|████████  | 272/338 [00:01<00:00, 276.15it/s]Loading weights:  93%|█████████▎| 315/338 [00:01<00:00, 275.63it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 248.65it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1173.89it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1357.16it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1423.87it/s]
+step    0/300 loss 1.6173 lr 2.67e-05
+step   25/300 loss 0.5732 lr 1.92e-04
+step   50/300 loss 0.5952 lr 1.75e-04
+step   75/300 loss 0.5051 lr 1.57e-04
+step  100/300 loss 0.4557 lr 1.40e-04
+step  125/300 loss 0.3708 lr 1.22e-04
+step  150/300 loss 0.4326 lr 1.05e-04
+step  175/300 loss 0.2407 lr 8.70e-05
+step  200/300 loss 0.3360 lr 6.95e-05
+step  225/300 loss 0.2818 lr 5.19e-05
+step  250/300 loss 0.2610 lr 3.44e-05
+step  275/300 loss 0.2857 lr 1.68e-05
+step  299/300 loss 0.1968 lr 0.00e+00
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"split": "val_real", "product": 0.5283, "problem_type": 0.6226, "customer_request": 0.9245, "language": 0.8113, "mean_em": 0.7217, "valid_json": 1.0, "reply_lang_ok": 0.9811}
+{"split": "val_synthetic", "product": 0.9053, "problem_type": 0.9467, "customer_request": 0.9467, "language": 0.9704, "mean_em": 0.9423, "valid_json": 1.0, "reply_lang_ok": 1.0}
+[exit 0]
+
+$ python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --latency-n 5 --save-adapter
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:33,  1.58it/s]Loading weights:  48%|████▊     | 161/338 [00:00<00:00, 285.66it/s]Loading weights:  71%|███████   | 240/338 [00:01<00:00, 289.05it/s]Loading weights:  88%|████████▊ | 297/338 [00:01<00:00, 277.14it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 248.35it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1146.66it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1385.29it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1443.54it/s]
+step    0/300 loss 1.7391 lr 2.67e-05
+step   25/300 loss 0.6830 lr 1.92e-04
+step   50/300 loss 0.7258 lr 1.75e-04
+step   75/300 loss 0.4768 lr 1.57e-04
+step  100/300 loss 0.4316 lr 1.40e-04
+step  125/300 loss 0.3815 lr 1.22e-04
+step  150/300 loss 0.3553 lr 1.05e-04
+step  175/300 loss 0.2378 lr 8.70e-05
+step  200/300 loss 0.2797 lr 6.95e-05
+step  225/300 loss 0.3098 lr 5.19e-05
+step  250/300 loss 0.3468 lr 3.44e-05
+step  275/300 loss 0.2340 lr 1.68e-05
+step  299/300 loss 0.2808 lr 0.00e+00
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"split": "val_real", "product": 0.6038, "problem_type": 0.6226, "customer_request": 0.9057, "language": 0.8302, "mean_em": 0.7406, "valid_json": 1.0, "reply_lang_ok": 1.0}
+{"split": "val_synthetic", "product": 0.8876, "problem_type": 0.9645, "customer_request": 0.9053, "language": 0.9586, "mean_em": 0.929, "valid_json": 1.0, "reply_lang_ok": 1.0}
+[exit 0]

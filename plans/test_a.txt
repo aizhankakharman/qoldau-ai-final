@@ -1,0 +1,11 @@
+# Test set, evaluated once (lane ta). LoRA r32 (chosen on validation, decision log 2026-12-20) x 3 seeds
+# with the validation-trained adapters, few-shot x 3 seeds, and the unmerged-LoRA latency control.
+# Kernel source: bekdauletarynbek/dssc5113-complaints-runner (the LoRA validation runs).
+# require-adapter-git: b7f7511
+python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits test --final --load-adapter outputs/lora_r32_Qwen2.5-1.5B-Instruct_s1/adapter
+python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --splits test --final --load-adapter outputs/lora_r32_Qwen2.5-1.5B-Instruct_s2/adapter
+python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --splits test --final --load-adapter outputs/lora_r32_Qwen2.5-1.5B-Instruct_s3/adapter
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits test --final
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --splits test --final
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --splits test --final
+python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits test --final --no-merge --load-adapter outputs/lora_r32_Qwen2.5-1.5B-Instruct_s1/adapter

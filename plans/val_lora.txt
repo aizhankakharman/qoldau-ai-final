@@ -1,0 +1,8 @@
+# Main runs, part 1 (lane a): LoRA rank choice on validation (val_real + val_synthetic), 3 seeds per rank.
+# Adapters are saved for the one-shot test run of the chosen rank.
+python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --latency-n 5 --save-adapter
+python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --latency-n 5 --save-adapter
+python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --latency-n 5 --save-adapter
+python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --latency-n 5 --save-adapter
+python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --latency-n 5 --save-adapter
+python scripts/run_experiment.py --setup lora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --latency-n 5 --save-adapter

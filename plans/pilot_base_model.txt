@@ -1,0 +1,7 @@
+# Pilot (pre-registered rule): base model = highest few-shot mean EM on val_synthetic, seed 1.
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits val_synthetic --latency-n 10 --name pilot
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen3.5-0.8B --seed 1 --splits val_synthetic --latency-n 10 --name pilot
+python scripts/run_experiment.py --setup fewshot --model LiquidAI/LFM2.5-1.2B-Instruct --seed 1 --splits val_synthetic --latency-n 10 --name pilot
+# memory check after removing prepare_model_for_kbit_training (smoke, not reported)
+python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name memcheck
+python scripts/run_experiment.py --setup qlora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name memcheck

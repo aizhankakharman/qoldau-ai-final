@@ -1,0 +1,10 @@
+# GPU smoke test of every code path (not an experiment; results are not reported)
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits val_synthetic --limit 16 --latency-n 3 --name smoke
+python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke --save-adapter
+python scripts/run_experiment.py --setup qlora --rank 8 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke
+python scripts/run_experiment.py --setup fewshot --model Qwen/Qwen3.5-0.8B --seed 1 --splits val_synthetic --limit 16 --latency-n 3 --name smoke
+python scripts/run_experiment.py --setup lora --rank 8 --model Qwen/Qwen3.5-0.8B --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke
+python scripts/run_experiment.py --setup qlora --rank 8 --model Qwen/Qwen3.5-0.8B --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke
+python scripts/run_experiment.py --setup fewshot --model LiquidAI/LFM2.5-1.2B-Instruct --seed 1 --splits val_synthetic --limit 16 --latency-n 3 --name smoke
+python scripts/run_experiment.py --setup lora --rank 8 --model LiquidAI/LFM2.5-1.2B-Instruct --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke
+python scripts/run_experiment.py --setup qlora --rank 8 --model LiquidAI/LFM2.5-1.2B-Instruct --seed 1 --splits val_synthetic --limit 16 --steps 10 --latency-n 3 --name smoke

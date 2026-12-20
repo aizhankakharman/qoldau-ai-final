@@ -1,0 +1,6 @@
+# Test set, evaluated once (lane tb): QLoRA at the rank chosen with LoRA (r32, decision log 2026-12-20) x 3 seeds,
+# with the validation-trained adapters. Kernel source: bekdauletarynbek/dssc5113-complaints-runner-b.
+# require-adapter-git: b7f7511
+python scripts/run_experiment.py --setup qlora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 1 --splits test --final --load-adapter outputs/qlora_r32_Qwen2.5-1.5B-Instruct_s1/adapter
+python scripts/run_experiment.py --setup qlora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 2 --splits test --final --load-adapter outputs/qlora_r32_Qwen2.5-1.5B-Instruct_s2/adapter
+python scripts/run_experiment.py --setup qlora --rank 32 --model Qwen/Qwen2.5-1.5B-Instruct --seed 3 --splits test --final --load-adapter outputs/qlora_r32_Qwen2.5-1.5B-Instruct_s3/adapter
