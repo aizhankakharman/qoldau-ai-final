@@ -1,0 +1,71 @@
+{
+  "test": 308,
+  "val_real": 53,
+  "test_language": {
+    "ru": 120,
+    "kk": 171,
+    "mixed": 17
+  },
+  "test_problem_type": {
+    "damaged": 41,
+    "late": 94,
+    "wrong_or_incomplete": 71,
+    "poor_quality": 102
+  },
+  "test_source": {
+    "airba_fresh": 3,
+    "arbuz": 6,
+    "cdek": 5,
+    "glovo": 13,
+    "jana_post": 1,
+    "kaspi": 1,
+    "lamoda": 2,
+    "magnum_go": 14,
+    "ozon": 17,
+    "technodom": 1,
+    "temu": 1,
+    "wildberries": 17,
+    "wolt": 33,
+    "yandex_eats": 10,
+    "kaspi_reviews": 184
+  },
+  "test_annotator": {
+    "helper": 124,
+    "colleague": 184
+  },
+  "val_real_language": {
+    "ru": 21,
+    "kk": 30,
+    "mixed": 2
+  },
+  "val_real_problem_type": {
+    "wrong_or_incomplete": 12,
+    "late": 17,
+    "damaged": 7,
+    "poor_quality": 17
+  },
+  "val_real_source": {
+    "airba_fresh": 2,
+    "cdek": 2,
+    "glovo": 1,
+    "magnum_go": 2,
+    "ozon": 4,
+    "wildberries": 4,
+    "wolt": 2,
+    "yandex_eats": 4,
+    "kaspi_reviews": 32
+  },
+  "val_real_annotator": {
+    "helper": 21,
+    "colleague": 32
+  },
+  "groups": {
+    "test": 217,
+    "val_real": 38
+  },
+  "max_sim_test_vs_train": 0.317,
+  "max_sim_val_real_vs_train": 0.149,
+  "max_sim_test_vs_val_synthetic": 0.143,
+  "max_sim_val_real_vs_val_synthetic": 0.124,
+  "val_real_sha256": "24632961864b21a8f8ad28ebd089dec3ac5d08236a00974f1c81b71692bd0e84"
+}

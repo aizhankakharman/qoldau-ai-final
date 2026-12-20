@@ -1,0 +1,6 @@
+{
+  "_comment": "Matches of the strict PII pattern in scripts/build_real_splits.py that were checked by hand and are not personal data. Keyed by complaint id; each listed string is allowed only in that complaint.",
+  "as_kaspi_10766281489": ["28.12.23", "29.12.23", "09 31.12.23"],
+  "as_wildberries_14878323833": ["@гнулись"],
+  "man_0134": ["20 000"]
+}
