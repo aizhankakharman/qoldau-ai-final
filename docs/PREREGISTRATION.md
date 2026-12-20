@@ -129,7 +129,7 @@ answers (20 per setup) by hand and report the agreement between the judge and me
   Store reviews about late delivery), so the error analysis is also split by language x
   problem_type. This public repository was created on 2026-12-20 for submission; the test file is
   unchanged since the freeze: its SHA256 is in `data/test/SHA256SUMS` and the same hash is recorded
-  in every run of `experiments/runs.csv`.
+  in all 10 test runs of `experiments/runs.csv`.
 - **2026-12-20, synthetic data completed by another model:** the Gemini quota stayed exhausted, so
   the remaining batches are written by `claude-sonnet-5-5-medium` through the same generator and
   filters (recorded per row in `generator`), oversampling poor_quality (0.5), which the earlier

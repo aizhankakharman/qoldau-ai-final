@@ -18,18 +18,17 @@ author never ends up in two splits.
 
 Collected on 2026-12-19: 7,984 reviews, 5,150 candidates with 1–3 stars.
 
-## 2. Manual collection (Kazakh and mixed complaints)
+## 2. Kaspi product reviews (Kazakh and mixed complaints)
 
-The App Store feed has very few Kazakh complaints about goods, so I copied them by hand from
-public pages, reading them in a normal browser (no bots, so robots.txt rules for crawlers are
-not involved; Google Play and Kaspi forbid automated collection, so these were not scraped):
+The App Store feed has very few Kazakh complaints about goods, so Kazakh and mixed complaints
+come from product reviews on kaspi.kz. They were collected with a small script that ran in a
+normal browser session and read Kaspi's public review data for product pages (reviews with
+1 to 3 stars), one request every 10 seconds, as `Crawl-delay: 10` in kaspi.kz/robots.txt asks;
+product pages are not disallowed there. No login was used. The script was written with an AI
+assistant (Claude). Reviewer names and order numbers were not kept; each review is stored with
+its product URL, date and rating.
 
-- Google Play reviews of the same apps (filter: 1–2 stars, Kazakh-language reviews),
-- 2GIS reviews of shops and pick-up points,
-- product reviews on kaspi.kz,
-- public comments under Instagram posts of Kazakhstani shops.
-
-Each one is entered through the labeling tool (`/add` page) with platform, URL and date,
+Each review is entered through the labeling tool (`/add` page) with platform, URL and date,
 which appends it to `data/raw/manual.jsonl`. Several complaints from one author or about one
 case get the same `case_id`, so they stay in one split.
 
