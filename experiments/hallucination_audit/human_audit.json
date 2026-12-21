@@ -1,0 +1,325 @@
+{
+ "sample_sha": "641eb8084085",
+ "items": [
+  {
+   "k": 0,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 1,
+   "verdict": "hallucinated",
+   "types": [
+    "H-fact"
+   ]
+  },
+  {
+   "k": 2,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 3,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 4,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 5,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 6,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 7,
+   "verdict": "hallucinated",
+   "types": [
+    "H-fact"
+   ]
+  },
+  {
+   "k": 8,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 9,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 10,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 11,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 12,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 13,
+   "verdict": "hallucinated",
+   "types": [
+    "H-problem"
+   ]
+  },
+  {
+   "k": 14,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 15,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 16,
+   "verdict": "hallucinated",
+   "types": [
+    "H-fact"
+   ]
+  },
+  {
+   "k": 17,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 18,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 19,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 20,
+   "verdict": "hallucinated",
+   "types": [
+    "H-fact"
+   ]
+  },
+  {
+   "k": 21,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 22,
+   "verdict": "hallucinated",
+   "types": [
+    "H-problem"
+   ]
+  },
+  {
+   "k": 23,
+   "verdict": "hallucinated",
+   "types": [
+    "H-problem"
+   ]
+  },
+  {
+   "k": 24,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 25,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 26,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 27,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 28,
+   "verdict": "hallucinated",
+   "types": [
+    "H-problem"
+   ]
+  },
+  {
+   "k": 29,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 30,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 31,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 32,
+   "verdict": "hallucinated",
+   "types": [
+    "H-fact"
+   ]
+  },
+  {
+   "k": 33,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 34,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 35,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 36,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 37,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 38,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 39,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 40,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 41,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 42,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 43,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 44,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 45,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 46,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 47,
+   "verdict": "hallucinated",
+   "types": [
+    "H-fact"
+   ]
+  },
+  {
+   "k": 48,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 49,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 50,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 51,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 52,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 53,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 54,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 55,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 56,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 57,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 58,
+   "verdict": "ok",
+   "types": []
+  },
+  {
+   "k": 59,
+   "verdict": "ok",
+   "types": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "fewshot": {
+  "n": 20,
+  "agreement": 0.65,
+  "kappa": 0.31372549019607837,
+  "judge_rate": 0.6,
+  "human_rate": 0.45
+ },
+ "all": {
+  "n": 60,
+  "agreement": 0.85,
+  "kappa": 0.5499999999999999,
+  "judge_rate": 0.25,
+  "human_rate": 0.16666666666666666
+ },
+ "lora": {
+  "n": 20,
+  "agreement": 0.9,
+  "kappa": 0.45945945945945976,
+  "judge_rate": 0.15,
+  "human_rate": 0.05
+ },
+ "qlora": {
+  "n": 20,
+  "agreement": 1.0,
+  "kappa": null,
+  "judge_rate": 0.0,
+  "human_rate": 0.0
+ }
+}
